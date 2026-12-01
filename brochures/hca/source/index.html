@@ -1,0 +1,393 @@
+<title>HCA – What we do</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: five A4 sheets, white paper, HCA cerise / green / red with ink bands; one printed page per sheet */
+:root{
+  --paper:#FFFFFF; --panel:#F4F5F7; --line:#E6E8EC;
+  --ink:#15151A; --ink-soft:#3A3A44; --muted:#62636B; --muted-dark:#A7A9B2;
+  --cerise:#E0006A; --cerise-deep:#B30055; --green:#8DC63F; --green-deep:#5D8A1C; --red:#E63329;
+  --desk:#E3E4E8;
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Hanken Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--body);font-size:11px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p,ul,figure,blockquote,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:800;font-size:40px;line-height:1}
+h2{font-weight:700;font-size:26px;line-height:1.05}
+h3{font-weight:700;font-size:13px;line-height:1.22;letter-spacing:-.015em}
+.c{color:var(--cerise)} .g{color:var(--green-deep)}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:.08em;color:var(--muted)}
+.kick{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cerise-deep)}
+.kick--m{color:var(--muted)}
+.lead{font-size:11.5px;color:var(--ink-soft);max-width:74ch}
+.lead b{color:var(--ink)}
+.small{font-size:9.5px;color:var(--muted)}
+
+.sheet{width:210mm;height:297mm;margin:0 auto 28px;position:relative;overflow:hidden;background:var(--paper);
+  padding:12mm 14mm 9mm;display:flex;flex-direction:column;gap:20px;
+  box-shadow:0 1px 2px rgba(21,21,26,.12),0 12px 30px rgba(21,21,26,.14)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--cerise) 0 60%,var(--green) 60% 85%,var(--red) 85%)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:34px;width:auto;display:block}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-family:var(--mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.dots li{position:relative;padding-left:14px;margin-top:5px}
+.dots li::before{content:"";position:absolute;left:0;top:.48em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.dots b{font-weight:700;color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px 14px;min-width:0}
+.card--panel{background:var(--panel);border-color:transparent}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stack{display:flex;flex-direction:column;gap:7px;min-width:0}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* page 1 */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.hero .stack{gap:12px;justify-content:center}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-family:var(--display);font-weight:600;font-size:9.5px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--cerise);box-shadow:0 0 0 3px rgba(224,0,106,.18)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:4px 10px;font-family:var(--display);font-weight:600;font-size:9.5px}
+.pill i{width:7px;height:7px;border-radius:50%}
+.media{position:relative;border-radius:14px;overflow:hidden;min-height:250px;background:var(--cerise)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.media .tag{position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:9.5px;padding:5px 10px;border-radius:999px}
+.shift{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.vcard{border-radius:12px;padding:12px 14px;border:1px solid}
+.vcard p{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.vcard li{display:flex;gap:7px;margin-top:4px;color:var(--ink-soft)}
+.vcard--old{background:#FDF1F0;border-color:#F4B7B3}
+.vcard--old p,.vcard--old li::before{color:#B4231B}
+.vcard--old li::before{content:"✕";font-weight:700}
+.vcard--new{background:#F1F8E8;border-color:#C6E29F}
+.vcard--new p,.vcard--new li::before{color:var(--green-deep)}
+.vcard--new li::before{content:"✓";font-weight:700}
+.who{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.who .stub{font-family:var(--mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;background:var(--ink);color:#fff}
+.who:nth-child(2) .stub{background:var(--cerise-deep)}
+.who:nth-child(3) .stub{background:#3E5F10}
+.who .body{padding:11px 13px 12px;display:flex;flex-direction:column;gap:5px}
+.who .body p:last-child{color:var(--muted)}
+.promise{background:var(--ink);color:#fff;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.promise blockquote{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.1;letter-spacing:-.02em;max-width:34ch}
+.promise em{font-style:normal;color:var(--green)}
+.promise p{color:#C9CAD1}
+
+/* page 2 */
+.piece{display:flex;flex-direction:column;gap:7px}
+.piece .more{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:9.5px}
+.shiftcol{border-top:3px solid var(--ink);padding-top:10px}
+.shiftcol:nth-child(1){border-color:var(--cerise)} .shiftcol:nth-child(2){border-color:var(--green)} .shiftcol:nth-child(3){border-color:var(--red)}
+.clarity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;background:var(--panel);border-radius:14px;overflow:hidden}
+.clarity img{width:100%;height:100%;max-height:150px;object-fit:cover;display:block}
+.clarity div{padding:14px 16px 14px 0}
+
+/* page 3 */
+.case{display:flex;flex-direction:column;gap:6px}
+.case .letter{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:var(--cerise)}
+.case:nth-child(even) .letter{color:var(--green-deep)}
+.case dt{font-family:var(--mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.case dd{color:var(--ink-soft)}
+.case .fit{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--ink-soft)}
+.case--wide{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));gap:4px 14px;align-items:start}
+.case--wide .hd{grid-column:2/-1}
+.case--wide .letter{grid-row:1/span 2}
+
+/* page 4 */
+.stop{border-top:3px solid var(--ink);padding-top:9px;display:flex;flex-direction:column;gap:5px}
+.stop:nth-child(2){border-color:var(--cerise)} .stop:nth-child(3){border-color:var(--green)} .stop:nth-child(4){border-color:var(--red)}
+.stop .n{font-family:var(--mono);font-weight:700;font-size:8px;color:var(--muted)}
+.stop .biz{font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--cerise-deep)}
+.stop p{color:var(--muted)}
+.stop .out{color:var(--ink-soft)}
+.stop .dec{font-family:var(--display);font-weight:600;color:var(--ink);margin-top:auto}
+.answer{border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:5px}
+.answer b{font-family:var(--display);font-size:15px;letter-spacing:-.02em}
+.answer:nth-child(1) b{color:var(--cerise)} .answer:nth-child(2) b{color:var(--green-deep)} .answer:nth-child(3) b{color:#B4231B}
+.answer .ex{margin-top:auto;border-top:1px solid var(--line);padding-top:6px;color:var(--ink-soft)}
+.answer .ex span{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.scope div{border-left:3px solid var(--green);padding:2px 0 2px 10px}
+.scope b{display:block;font-family:var(--display);font-size:11.5px;margin-bottom:2px}
+.scope span{color:var(--muted)}
+
+/* page 5 */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{border-top:1px solid var(--line);padding-top:8px}
+.stat .n{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat:nth-child(1) .n{color:var(--cerise)} .stat:nth-child(2) .n{color:var(--green-deep)} .stat:nth-child(3) .n{color:var(--red)}
+.stat .l{color:var(--ink-soft);margin-top:4px}
+.prov .no{font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.prov .res{margin-top:auto;border-top:1px solid var(--line);padding-top:7px;font-family:var(--display);font-weight:600;color:var(--cerise-deep)}
+.quote{position:relative;padding-left:22px;color:var(--ink-soft)}
+.quote::before{content:"\201C";position:absolute;left:0;top:-4px;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--cerise)}
+.quote:nth-child(2)::before{color:var(--green-deep)}
+.cta{background:var(--cerise);color:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}
+.cta h2{color:#fff;font-size:24px}
+.cta p{color:rgba(255,255,255,.92)}
+.cta .kick{color:#fff;opacity:.85}
+.cta .acts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--green);color:var(--ink);font-family:var(--display);font-weight:700;font-size:11.5px;padding:8px 16px;border-radius:999px;text-decoration:none}
+.btn--ink{background:var(--ink);color:#fff}
+.cta .contact{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#fff}
+
+a:focus-visible{outline:2px solid var(--cerise);outline-offset:2px}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:none;padding:0}
+  .sheet{margin:0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+}
+@media screen and (max-width:840px){
+  .sheet{width:100%;height:auto;padding:24px 18px 14px;margin-bottom:18px;border-radius:4px}
+  .hero,.shift,.grid2,.grid3,.grid4,.stats,.cta,.clarity{grid-template-columns:minmax(0,1fr)}
+  .case--wide{grid-template-columns:minmax(0,1fr)}
+  .case--wide .hd,.case--wide .letter{grid-column:auto;grid-row:auto}
+  .clarity div{padding:0 16px 16px}
+  h1{font-size:34px}
+  .foot{flex-wrap:wrap}
+  .foot span:nth-child(2){display:none}
+}
+</style>
+
+<!-- PAGE 1 -->
+<section class="sheet" aria-label="Page 1">
+  <div class="top"><img src="hca-logo.png" alt="HCA, the agencies agency" width="690" height="333"><span class="kick kick--m">The Agencies Agency</span></div>
+
+  <div class="hero">
+    <div class="stack">
+      <span class="chip"><i></i>Built for an AI-first world</span>
+      <h1>Agency new business has changed. <span class="c">Dramatically.</span></h1>
+      <p class="lead"><b>Off-the-shelf AI won't win you a single pitch.</b> HCA is an agency new business consultancy. We find where AI genuinely moves your agency's new business, then build it around how you already work: robust strategy, great people and the right AI doing the hard yards.</p>
+      <div class="pills">
+        <span class="pill"><i style="background:var(--green)"></i>Robust strategy</span>
+        <span class="pill"><i style="background:var(--cerise)"></i>Great people</span>
+        <span class="pill"><i style="background:var(--red)"></i>The right AI</span>
+      </div>
+    </div>
+    <figure class="media"><img src="arrows.jpg" alt="A sea of white arrows all pointing one way, with a single bold green arrow breaking off in the opposite direction" width="600" height="900"><span class="tag">While everyone zigs, we zag.</span></figure>
+  </div>
+
+  <div class="stack" style="gap:10px">
+    <p class="kick">The shift</p>
+    <div class="shift">
+      <div class="stack">
+        <h2 style="font-size:21px">The agencies winning now don't <span class="strike">bolt AI on</span>. They rebuild new business <span class="c">around it.</span></h2>
+        <p class="lead" style="font-size:10.5px">Most agencies are stitching AI tools on top of old habits. The ones pulling ahead are rethinking how they find, win and grow clients, with someone who knows where the real opportunities are.</p>
+      </div>
+      <div class="vcard vcard--old"><p>Bolted on</p><ul><li>Tools on top of an out-of-date process</li><li>Generic outreach, the numbers game</li><li>Busy fools, not closed deals</li><li>Bought, then left on the shelf</li></ul></div>
+      <div class="vcard vcard--new"><p>Built in, the HCA way</p><ul><li>A strategy built around your agency</li><li>The right prospects, with a real reason to talk</li><li>Grown-up conversations that close</li><li>AI the team actually uses</li></ul></div>
+    </div>
+  </div>
+
+  <div class="stack" style="gap:10px">
+    <p class="kick">Who we work with</p>
+    <div class="grid3">
+      <div class="who"><span class="stub">Agency No. 01</span><div class="body"><p class="kick kick--m">If you're…</p><h3>An agency leader whose new business isn't delivering.</h3><p>You know it needs fixing, now, or you'll get left behind. You want a plan that's realistic, not a fairy tale.</p></div></div>
+      <div class="who"><span class="stub">Agency No. 02</span><div class="body"><p class="kick kick--m">If you…</p><h3>Know AI matters, just not which tools.</h3><p>What's worth the money? What should you bin, automate or build from scratch? These are the questions we answer.</p></div></div>
+      <div class="who"><span class="stub">Agency No. 03</span><div class="body"><p class="kick kick--m">If you want…</p><h3>A partner who's sat in your chair.</h3><p>Not a developer. People who understand agencies, ask the probing questions and can coach your team.</p></div></div>
+    </div>
+  </div>
+
+  <div class="promise">
+    <blockquote>If AI isn't the right answer for your agency, <em>you'll hear it from us.</em></blockquote>
+    <p>The point is more new business, not a technology project.</p>
+  </div>
+
+  <div class="foot"><span>HCA · The Agencies Agency</span><span>hca.uk.com</span><span>01</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="sheet" aria-label="Page 2">
+  <div class="top"><img src="hca-logo.png" alt="HCA" width="690" height="333"><span class="kick">01 · What we do</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">First the strategy. <span class="g">Then we build it in.</span></h2>
+    <p class="lead">The thinking and the doing from the same people, shaped to your agency, never a template. A new tool can look promising in a demo and still be the wrong fit, so we start with how your agency actually wins work. Think of us as your seasoned go-to-market (GTM) specialists.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card piece">
+      <p class="kick">Piece one · Strategy</p>
+      <h3 style="font-size:15px">We get under the skin of your agency.</h3>
+      <p style="color:var(--muted)">An honest map of where AI moves the needle on your new business, and where it doesn't. No fairy tales allowed.</p>
+      <ul class="dots"><li>An honest picture of your new business today: process, pipeline, tools and people</li><li>Where AI genuinely changes how you win clients</li><li>One straight answer per idea: build, buy, fix the process or leave it</li><li>A GTM roadmap shaped to your ambitions</li></ul>
+      <p class="more">Written to be useful even if it leads to no build.</p>
+    </div>
+    <div class="card piece">
+      <p class="kick">Piece two · Build</p>
+      <h3 style="font-size:15px">We build it into how you work.</h3>
+      <p style="color:var(--muted)">Bespoke where it's worth it, the best existing tools where it's not, fitted to your process, your positioning and your voice.</p>
+      <ul class="dots"><li><b>Workflow automation.</b> Prospect research, CRM updates, follow-ups and reporting taken off people's lists, with exceptions shown and a person signing off.</li><li><b>Bespoke AI tools.</b> Assistants that work from your credentials and case studies, write in your agency's voice and show their sources.</li><li><b>Internal apps and portals</b>, purpose-built, with AI where it helps.</li></ul>
+      <p class="more">Integrated with the tools you already use, and handed over with documentation.</p>
+    </div>
+  </div>
+
+  <div class="stack" style="gap:12px">
+    <p class="kick">What changes</p>
+    <h2>Three shifts that change everything.</h2>
+    <div class="grid3">
+      <div class="shiftcol stack"><h3>Win more new business</h3><p style="color:var(--ink-soft)">Find, attract and close the right clients, with AI built around how your agency already sells.</p>
+        <ul class="dots"><li>Prospects with a real reason to talk, not just a sector and a size</li><li>Outreach in your voice, sent by real people</li><li>Meeting and pitch prep, done before the coffee's cold</li><li>Found in search and in AI answers</li></ul></div>
+      <div class="shiftcol stack"><h3>Grow the clients you have</h3><p style="color:var(--ink-soft)">Your best new business is often sitting inside your existing clients.</p>
+        <ul class="dots"><li>The other teams and brands inside your clients, mapped</li><li>Accounts going quiet, flagged before they're gone</li><li>Organic growth plans your account teams will use</li></ul></div>
+      <div class="shiftcol stack"><h3>Run new business leaner, and smarter</h3><p style="color:var(--ink-soft)">Take the weight out of the day-to-day, so your people spend their time on the conversations that close.</p>
+        <ul class="dots"><li>CRM updates, follow-ups and reporting, automated</li><li>Credentials and proposals drafted from your own material</li><li>One clear view of the pipeline for the MD, every Monday</li></ul></div>
+    </div>
+  </div>
+
+  <div class="clarity">
+    <img src="clarity.jpg" alt="Sunglasses bringing a blurry street into focus" width="632" height="421">
+    <div class="stack"><p class="kick">Clarity, not noise</p><p style="font-family:var(--display);font-weight:700;font-size:14px;line-height:1.25">Nothing here is a fixed package.</p><p style="color:var(--ink-soft)">Every engagement starts with how your agency operates: bespoke where it's worth it, the best tools where it's not.</p></div>
+  </div>
+
+  <div class="foot"><span>HCA · The Agencies Agency</span><span>hca.uk.com</span><span>02</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="sheet" aria-label="Page 3">
+  <div class="top"><img src="hca-logo.png" alt="HCA" width="690" height="333"><span class="kick">02 · Use cases</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Agency problems, <span class="g">worked through.</span></h2>
+    <p class="lead">The kinds of agency new business problems we fit AI to. Pick the one that sounds like your Monday morning. Each uses information the agency already has, and leaves the decisions with people.</p>
+  </div>
+
+  <div class="grid2">
+    <article class="card case"><span class="letter">A</span><p class="kick">Win more new business</p><h3>Prospects with a real reason to talk</h3>
+      <dl><dt>Problem</dt><dd>The team works from lists matched on sector and size, where most brands have no reason to change agency. Outreach goes out by volume and replies don't come back.</dd>
+      <dt>Approach</dt><dd>Brands researched against your ideal client profile, watching for real triggers: a new marketing director, a rebrand, a launch, a roster review.</dd>
+      <dt>Solution</dt><dd>A short weekly list with a first message drafted in your voice. Your people check every fit and send it themselves.</dd></dl>
+      <span class="fit">Strategy + workflow</span></article>
+    <article class="card case"><span class="letter">B</span><p class="kick">Grow the clients you have</p><h3>Growing the clients you already have</h3>
+      <dl><dt>Problem</dt><dd>Your best client has five other brands and three other marketing teams, and you work with one of them. Nobody has the time to map the rest.</dd>
+      <dt>Approach</dt><dd>Teams, brands and decision makers mapped from public information and your own account notes, with your natural fit flagged.</dd>
+      <dt>Solution</dt><dd>An organic growth plan per key account: who to meet, why now, which case study to lead with. Account teams decide who to approach.</dd></dl>
+      <span class="fit">Workflow + bespoke</span></article>
+    <article class="card case"><span class="letter">C</span><p class="kick">Win more new business</p><h3>Pitch and meeting prep in minutes</h3>
+      <dl><dt>Problem</dt><dd>Prepping for a first meeting or a pitch takes a senior person most of a day: the brand, the market, the competition and the right credentials.</dd>
+      <dt>Approach</dt><dd>An assistant built on your credentials, case studies and positioning that reads the prospect's world and pulls together what matters.</dd>
+      <dt>Solution</dt><dd>A one-page brief before every meeting. A person reviews it before it's used.</dd></dl>
+      <span class="fit">Bespoke</span></article>
+    <article class="card case"><span class="letter">D</span><p class="kick">Win more new business</p><h3>Found when buyers go looking</h3>
+      <dl><dt>Problem</dt><dd>Marketing directors now ask Google and AI assistants which agencies to shortlist. Your website answers none of their questions clearly, so a competitor's answer comes back.</dd>
+      <dt>Approach</dt><dd>What buyers search for and ask, checked against your pages, your work and your positioning.</dd>
+      <dt>Solution</dt><dd>New pages and fixes in your voice. Nothing goes live until a person approves it.</dd></dl>
+      <span class="fit">Workflow</span></article>
+  </div>
+  <article class="card case case--wide"><span class="letter">E</span>
+    <div class="hd"><p class="kick">Run new business leaner</p><h3>One clear view of the pipeline</h3></div>
+    <dl><dt>Problem</dt><dd>The MD asks how new business is going, and someone spends a day pulling numbers from the CRM, spreadsheets and inboxes.</dd></dl>
+    <dl><dt>Approach</dt><dd>The systems you already use, connected, with agreed numbers and every figure tied to its source.</dd></dl>
+    <dl><dt>Solution</dt><dd>One page every Monday: what moved, what's stuck and where to focus, so the meeting is spent deciding.</dd></dl>
+  </article>
+  <p class="small">Illustrative examples of the approach. Client work is confidential, and we're happy to walk you through relevant examples on a call.</p>
+
+  <div class="foot"><span>HCA · The Agencies Agency</span><span>hca.uk.com</span><span>03</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="sheet" aria-label="Page 4">
+  <div class="top"><img src="hca-logo.png" alt="HCA" width="690" height="333"><span class="kick">03 · How we work</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Agency know-how. <span class="c">Delivered like software.</span></h2>
+    <p class="lead">A conversation first, and a clear scope before any build. Not every agency needs all four stops. Every stop ends with a decision, and stopping is a perfectly good outcome.</p>
+  </div>
+
+  <div class="grid4">
+    <div class="stop"><span class="n">01</span><p class="biz">Your ambitions</p><h3>Discuss</h3><p>How your agency wins business today, where the friction sits, and what's realistic.</p><p class="out">A view of whether there's something worth exploring.</p><p class="dec">◆ Explore further, or stop here.</p></div>
+    <div class="stop"><span class="n">02</span><p class="biz">Strategy</p><h3>Map</h3><p>Process, positioning, pipeline, tools and people, compared against the options.</p><p class="out">An honest map, with a straight recommendation.</p><p class="dec">◆ Build, buy, fix or leave it.</p></div>
+    <div class="stop"><span class="n">03</span><p class="biz">AI-integrated</p><h3>Build</h3><p>Purpose, scope, tools, access and review points agreed first. Price and timing too.</p><p class="out">A working solution, fitted to your tools, with documentation.</p><p class="dec">◆ Accept the handover, or adjust.</p></div>
+    <div class="stop"><span class="n">04</span><p class="biz">People &amp; evolve</p><h3>Coach</h3><p>Optional, agreed separately. We coach your team and refine the tools as you grow.</p><p class="out">A team that uses it, and refinements as you grow.</p><p class="dec">◆ Continue, pause or end.</p></div>
+  </div>
+  <p class="small" style="color:var(--ink-soft)"><b>Before stop 01:</b> a free hour, no strings. Strategy, builds and coaching are paid, scoped work, priced once the work is defined.</p>
+
+  <div class="stack" style="gap:10px">
+    <div class="headrow"><h2 style="font-size:19px">Every idea gets one of <span class="c">four answers.</span></h2><p class="kick kick--m">Example board · a 30-person creative agency</p></div>
+    <div class="grid4">
+      <div class="answer"><b>Build</b><p>A fitted workflow or assistant</p><p class="ex"><span>Prospect triggers</span>Done by hand on Friday afternoons. Needs your client profile and voice.</p></div>
+      <div class="answer"><b>Buy</b><p>An existing tool, set up well</p><p class="ex"><span>Meeting notes</span>Good tools exist. Configure, don't build.</p></div>
+      <div class="answer"><b>Fix</b><p>A change to how the work is done</p><p class="ex"><span>CRM hygiene</span>Agree the few fields everyone fills in. No build needed.</p></div>
+      <div class="answer"><b>Leave it</b><p>Better left alone, for now</p><p class="ex"><span>AI-written pitches</span>Your best pitches come from your people.</p></div>
+    </div>
+    <p class="small">An illustrative example. A custom build is never the default: the lightest answer that works wins.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card card--panel stack">
+      <p class="kick">Agreed in writing, before any build</p>
+      <div class="grid2 scope" style="gap:10px">
+        <div><b>Purpose &amp; scope</b><span>What it's for, what it covers and what it doesn't.</span></div>
+        <div><b>Tools &amp; access</b><span>Which systems, permissions and data, checked first.</span></div>
+        <div><b>Review points</b><span>Who owns each decision, and where a person checks the work.</span></div>
+        <div><b>Testing &amp; handover</b><span>How it's tested, handed over and judged useful.</span></div>
+      </div>
+    </div>
+    <div class="card card--panel stack">
+      <p class="kick">What we commit to</p>
+      <h3>People keep the judgement.</h3>
+      <ul class="dots"><li>AI prepares, sorts and drafts. Anything that touches a prospect or a client stays with a person, unless you choose otherwise.</li><li>Which data is used, where and by whom is agreed in writing before it goes live.</li><li>Each proposal says who owns and runs what: handed over, run by us, or used under licence.</li><li>No fairy tales. If AI isn't the answer, we'll tell you.</li></ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>HCA · The Agencies Agency</span><span>hca.uk.com</span><span>04</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="sheet" aria-label="Page 5">
+  <div class="top"><img src="hca-logo.png" alt="HCA" width="690" height="333"><span class="kick">04 · Results</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Three decades of agency <span class="c">go-to-market experience.</span></h2>
+    <p class="lead">HCA was one of the UK's first agency new business agencies. We didn't just build a business, we helped create a sector. Here's what people plus process looks like in numbers.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">£2m</div><p class="l">Signed off by decision makers within 12 months</p></div>
+    <div class="stat"><div class="n">£4.5m</div><p class="l">Pipeline built from scratch in 12 months</p></div>
+    <div class="stat"><div class="n">£7m</div><p class="l">£1m a year in fees, delivered consistently for 7 years</p></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card prov stack"><p class="no">Digital agency · post-merger</p><h3>A new agency with little brand awareness, after two fruitless years.</h3><p class="res">→ £500k more from existing business, and 10 new clients worth £1.5m GP within one year</p></div>
+    <div class="card prov stack"><p class="no">International data agency</p><h3>Pipeline value was very low ahead of a decision to sell the agency.</h3><p class="res">→ £550k GP from 2 new clients and a £4.5m pipeline created in 12 months</p></div>
+    <div class="card prov stack"><p class="no">Global brand engagement agency</p><h3>A junior sales team unable to develop and close enterprise clients.</h3><p class="res">→ 1 client a year at £1m fee, achieved consistently for 7 years</p></div>
+  </div>
+
+  <div class="stack" style="gap:10px">
+    <p class="kick">In their words</p>
+    <div class="grid2">
+      <blockquote class="quote">HCA were able to create a strategy and win me new clients in a much shorter period of time than I would have been able to do without their assistance. Their reporting system, detailing the work they have done, is also excellent.</blockquote>
+      <blockquote class="quote">I’ve been constantly impressed, not only with the quantity but also the quality of HCA’s unique GTM system for opening doors to many large blue chip companies with genuine budgets to spend.</blockquote>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="stack">
+      <p class="kick">A free hour, no strings</p>
+      <h2>What could your agency's growth look like with the right support?</h2>
+      <p>Tell us about your agency, what's keeping you awake at night and what success looks like. Or see the prospect research, outreach drafting and pipeline reporting working on example data.</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="https://hca.uk.com/#contact">A free hour, no strings →</a>
+      <a class="btn btn--ink" href="https://calendar.app.google/o5nmfhy7BQVpwPdS7?source=HCA-brochure">Book a demo →</a>
+      <p class="contact">hello@hca.uk.com<br>hca.uk.com</p>
+    </div>
+  </div>
+
+  <p class="small">HCA is a trading name of Chameleon Brands Ltd, registered in England and Wales · Company no. 12945712 · Registered office: Dragon House, Princes Way, Bridgend Industrial Estate, Bridgend, CF31 3AQ</p>
+
+  <div class="foot"><span>HCA · The Agencies Agency</span><span>hca.uk.com</span><span>05</span></div>
+</section>

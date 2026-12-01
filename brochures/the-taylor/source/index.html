@@ -1,0 +1,368 @@
+<title>The Taylor – What we do</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: five A4 sheets on a desk, tailor's pattern-paper grid; one printed page per sheet */
+:root{
+  --paper:#F6F4ED; --paper-2:#EFECE1; --white:#FDFCF8;
+  --ink:#101D28; --ink-2:#273A4A; --muted:#5D7180;
+  --teal:#0B7CB3; --mid:#16AFA0; --green:#43CC92;
+  --desk:#DCD8CB; --line:rgba(16,29,40,.22);
+  --display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --mono:'Space Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--display);font-size:11px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal);letter-spacing:-.005em}
+.lab{font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.lab--muted{color:var(--muted)}
+
+.sheet{width:210mm;height:297mm;margin:0 auto 28px;position:relative;overflow:hidden;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(16,29,40,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,29,40,.06) 1px,transparent 1px),linear-gradient(rgba(16,29,40,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,29,40,.03) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  padding:13mm 14mm 9mm;display:flex;flex-direction:column;gap:22px;
+  box-shadow:0 1px 2px rgba(16,29,40,.12),0 12px 30px rgba(16,29,40,.12)}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.logo{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.logo em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal);font-size:1.1em}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-family:var(--mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+h1{font-weight:800;font-size:46px;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h1 .it{font-size:1.12em}
+h1 .fit{color:var(--teal);font-weight:800;border:1.5px solid var(--green);background:rgba(67,204,146,.12);padding:0 .06em;margin:0 .02em}
+h2{font-weight:800;font-size:27px;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2 .it{font-size:1.1em}
+h3{font-weight:700;font-size:13px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+h3 .it{font-size:1.15em}
+.lede{font-size:11.5px;color:var(--ink-2);max-width:72ch}
+.lede b{color:var(--ink)}
+.small{font-size:9.5px;color:var(--muted)}
+
+.dash li{position:relative;padding-left:16px;margin-top:4px}
+.dash li::before{content:"--";position:absolute;left:0;color:var(--teal);font-family:var(--mono);font-size:.9em}
+.dash b{font-weight:700}
+
+.card{background:var(--white);border:1px dashed rgba(16,29,40,.35);border-radius:12px;padding:16px 16px 14px;position:relative;min-width:0}
+.card .snip{position:absolute;top:-9px;left:14px;background:var(--paper);color:var(--teal);font-size:11px;padding:0 4px;line-height:1}
+.rule-top{border-top:3px solid var(--ink);padding-top:10px;min-width:0}
+.dashtop{border-top:1px dashed rgba(16,29,40,.4);padding-top:10px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stack{display:flex;flex-direction:column;gap:7px}
+
+/* page 1 */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center}
+.hero .stack{gap:12px}
+.form{position:relative;height:255px}
+.form img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%)}
+.anno{position:absolute;display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:7.5px;color:var(--ink-2);white-space:nowrap}
+.anno i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px rgba(11,124,179,.2);flex:none}
+.anno span{background:var(--paper);padding:0 2px;line-height:1.3}
+.why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--white)}
+.tag--made{border:1px dashed var(--teal)}
+.tag .lab{margin-bottom:6px;display:block}
+.tag--rack .lab{color:var(--muted)}
+.tag--rack li{color:var(--muted)}
+.tag--rack li::before{color:var(--muted)}
+.who .grid3>div{border-top:1px dashed rgba(16,29,40,.4);padding-top:10px}
+.care{display:grid;grid-template-columns:86px minmax(0,1fr);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--white)}
+.care .stub{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-family:var(--mono);font-size:6.5px;letter-spacing:.16em;padding:10px}
+.care .stub svg{width:14px;height:14px}
+.care .txt{padding:12px 16px}
+.care .txt p:first-child{font-weight:700;font-size:13.5px;letter-spacing:-.01em}
+
+/* page 3 */
+.case{display:flex;flex-direction:column;gap:7px}
+.case .letter{font-family:var(--serif);font-style:italic;color:var(--teal);font-size:26px;line-height:.8}
+.case dt{font-family:var(--mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:3px}
+.case dd{margin:2px 0 0;color:var(--ink-2)}
+.case dd.who{color:var(--ink);font-weight:700}
+.case dl{margin:0}
+.case .demo{margin-top:auto;border-top:1px dashed rgba(16,29,40,.3);padding-top:8px;font-family:var(--mono);font-size:7.5px;color:var(--teal)}
+
+/* page 4 */
+.steps{position:relative}
+.steps .n{display:inline-block;font-family:var(--mono);font-size:7.5px;border:1px solid var(--teal);color:var(--teal);border-radius:4px;padding:2px 5px;background:var(--white);margin-bottom:8px}
+.steps .rail{position:absolute;top:9px;left:0;right:0;border-top:1px dashed var(--teal);z-index:0}
+.steps>div>div{position:relative;z-index:1}
+.steps .out{margin-top:7px;border-left:2px solid var(--green);padding-left:8px;color:var(--ink-2)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.board>div{border:1px solid var(--line);border-radius:6px;background:var(--white);padding:10px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.board>div:first-child{border:1.5px solid var(--teal)}
+.board .ex{border-top:1px dashed rgba(16,29,40,.3);padding-top:6px;margin-top:auto}
+.board .ex b{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.14em;color:var(--muted);font-weight:400;margin-bottom:2px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* page 5 */
+.look{display:flex;flex-direction:column;gap:7px}
+.look .sym{margin-top:auto;border-top:1px dashed rgba(16,29,40,.3);padding-top:8px;color:var(--ink-2)}
+.look .sym b{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:400;margin-bottom:3px}
+.qa>div{border-top:1px dashed rgba(16,29,40,.4);padding-top:9px}
+.qa h3{margin-bottom:4px}
+.qa p{color:var(--ink-2)}
+.cta{background:var(--ink);color:var(--paper);border-radius:120px 120px 14px 14px;padding:30px 24px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px}
+.cta .lab{color:var(--green)}
+.cta h2{color:var(--paper);font-size:30px}
+.cta .it{color:#6FC3EA}
+.cta p{color:rgba(246,244,237,.82);max-width:54ch}
+.btn{display:inline-block;margin-top:4px;background:linear-gradient(100deg,#0B7CB3,#16AFA0 55%,#43CC92);color:var(--ink);font-weight:700;font-size:12px;padding:9px 20px;border-radius:999px;text-decoration:none}
+.cta .contact{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:rgba(246,244,237,.8)}
+
+a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:none;padding:0}
+  .sheet{margin:0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+}
+@media screen and (max-width:840px){
+  .sheet{width:100%;height:auto;min-height:0;padding:22px 18px 14px;margin-bottom:18px;border-radius:4px}
+  .hero,.why,.grid2,.grid3,.grid4,.board{grid-template-columns:minmax(0,1fr)}
+  .steps .rail{display:none}
+  h1{font-size:38px}
+  .form{height:230px}
+  .foot{flex-wrap:wrap}
+  .foot span:nth-child(2){display:none}
+}
+@media screen and (max-width:420px){
+  .tags{grid-template-columns:minmax(0,1fr)}
+  .care{grid-template-columns:minmax(0,1fr)}
+  .care .stub{flex-direction:row}
+}
+</style>
+
+<!-- PAGE 1 -->
+<section class="sheet" aria-label="Page 1">
+  <div class="top"><span class="logo">The <em>Taylor</em></span></div>
+
+  <div class="hero">
+    <div class="stack">
+      <h1>AI, <span class="it">cut</span> to <span class="fit">fit</span> your business.</h1>
+      <p style="font-weight:700;font-size:13px">Off-the-rack AI fits no one.</p>
+      <p class="lede">The Taylor is an AI consultancy for small and growing businesses of every kind. We find where AI makes a real difference to your business, then build it around how you already work. The thinking and the building come from the same people, so the advice stays close to the work it has to change.</p>
+    </div>
+    <div class="form" aria-hidden="true">
+      <img src="form.png" alt="" width="384" height="576">
+      <span class="anno" style="top:4%;left:30%"><span>your tone of voice</span><i></i></span>
+      <span class="anno" style="top:28%;right:0"><i></i><span>your processes</span></span>
+      <span class="anno" style="top:47%;left:0"><span>your existing tools</span><i></i></span>
+      <span class="anno" style="top:62%;right:0;align-items:flex-start"><i></i><span>your goals,<br>nothing generic</span></span>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="stack">
+      <p class="lab">Why it matters</p>
+      <h2>The winners don't bolt AI on. They get it <span class="it">tailored.</span></h2>
+      <p class="lede">Most businesses are stitching tools on top of old habits. The people doing the work know where the friction is. We help turn that knowledge into practical systems that fit the way the business really operates.</p>
+    </div>
+    <div class="tags">
+      <figure class="tag tag--rack"><span class="lab">Off the rack</span>
+        <ul class="dash"><li>Added on top of old habits</li><li>Cut for no one in particular</li><li>Bought, then left in the wardrobe</li></ul></figure>
+      <figure class="tag tag--made"><span class="lab">Tailored</span>
+        <ul class="dash"><li>Built around how you already work</li><li>Changes what is worth changing</li><li>Actually gets used</li></ul></figure>
+    </div>
+  </div>
+
+  <div class="who stack" style="gap:12px">
+    <div class="headrow"><p class="lab">Who we work with</p><p class="small">Trades and makers, shops, professional services, manufacturers, distributors and more.</p></div>
+    <div class="grid3">
+      <div class="stack"><p class="lab lab--muted">If you're · 01</p><h3>Running a small business, and stretched.</h3><p>You're deep in the work. AI could change that, if it's cut to how the business actually runs today.</p></div>
+      <div class="stack"><p class="lab lab--muted">If you're · 02</p><h3>Sure AI matters, just not where to start.</h3><p>You've read the headlines and tried a few tools. You want a straight answer on what's real and worth your time and money.</p></div>
+      <div class="stack"><p class="lab lab--muted">If you're · 03</p><h3>Looking for a partner, not just a developer.</h3><p>Someone who understands business, asks the right questions and builds something that gets used.</p></div>
+    </div>
+  </div>
+
+  <div class="care">
+    <div class="stub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>CARE<br>INSTRUCTIONS</div>
+    <div class="txt"><p>If AI isn't the right answer for a problem, you'll hear it from us.</p><p class="small" style="color:var(--ink-2)">The point is a better business, not a technology project.</p></div>
+  </div>
+
+  <div class="foot"><span>The Taylor · AI solutions, tailor made</span><span>thetaylor.ai</span><span>01</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="sheet" aria-label="Page 2">
+  <div class="top"><span class="logo">The <em>Taylor</em></span><span class="lab">01 · What we do</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:32px">Measured. <span class="it">Then made.</span></h2>
+    <p class="lede">A new tool can look promising in a demo and still be the wrong fit. So we start with the task, the people doing it and the information it depends on. Then we decide what is worth building. Two pieces, one tailor.</p>
+  </div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="card stack"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Piece 01 · Strategy</p>
+      <h3>We take your <span class="it">measure.</span></h3>
+      <p>An honest map of where AI moves the needle in your business, and where it doesn't.</p>
+      <ul class="dash"><li>A clear picture of where you are today: tools, data, how the work really flows</li><li>Where AI would make the biggest difference</li><li>One straight answer per idea: build, buy, fix the process or leave it</li><li>A roadmap shaped to your goals</li></ul>
+      <p class="small dashtop" style="margin-top:auto">Written to be useful even if it leads to no build.</p>
+    </div>
+    <div class="card stack"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Piece 02 · Build</p>
+      <h3>We make it <span class="it">to fit.</span></h3>
+      <p>Bespoke where it's worth it, the best existing tools where it's not, fitted to your processes and your voice.</p>
+      <ul class="dash"><li><b>Workflow automation.</b> Repeat work and handovers taken off people's lists, with exceptions shown and a person signing off.</li><li><b>Bespoke AI tools.</b> Assistants that work from your own material, write in your tone and show their sources.</li><li><b>Internal apps and portals</b>, purpose-built, with AI where it helps.</li></ul>
+      <p class="small dashtop" style="margin-top:auto">Integrated with the tools you already use, and handed over with documentation.</p>
+    </div>
+  </div>
+
+  <div class="stack" style="gap:14px;margin-top:10px">
+    <h2>Three alterations that <span class="it">change everything.</span></h2>
+    <div class="grid3">
+      <div class="rule-top stack"><p class="lab lab--muted">Alteration A</p><h3>Win more business</h3><p>Find, attract and close more customers, with AI built around how you already sell.</p>
+        <ul class="dash"><li>Enquiries and quotes answered while they're warm</li><li>Sales follow-up, in your voice</li><li>Found in search and in AI answers</li></ul></div>
+      <div class="rule-top stack"><p class="lab lab--muted">Alteration B</p><h3>Run leaner, or smarter</h3><p>Still relying on spreadsheets, duplicate data entry or workarounds because your software doesn't quite fit? That's the friction worth solving.</p>
+        <ul class="dash"><li>Orders, admin and handovers automated</li><li>Customer questions answered faster</li><li>Content and social, kept moving</li></ul></div>
+      <div class="rule-top stack"><p class="lab lab--muted">Alteration C</p><h3>Think further ahead</h3><p>Better decisions, sooner, and a business shaped for what's next.</p>
+        <ul class="dash"><li>Decision support on your own figures</li><li>A clear view of your market and competitors</li><li>Rethinking how the business runs</li></ul></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>The Taylor · AI solutions, tailor made</span><span>thetaylor.ai</span><span>02</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="sheet" aria-label="Page 3">
+  <div class="top"><span class="logo">The <em>Taylor</em></span><span class="lab">02 · From the workshop</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Business problems, <span class="it">worked through.</span></h2>
+    <p class="lede">Each tackles a common business problem, uses information the business already has, and leaves the decisions with people.</p>
+  </div>
+
+  <div class="grid2" style="margin-top:4px">
+    <article class="card case"><span class="letter">A</span><h3>Sales intelligence from a business's own records</h3>
+      <dl><dt>The problem</dt><dd>Sales records sat in invoices and spreadsheets. An account going quiet went unnoticed until it was gone, and the loudest customers got the calls.</dd>
+      <dt>What we made</dt><dd>One screen the team opens on Monday: which accounts are drifting against their own usual rhythm, who to call this week and why, and which products sell together.</dd>
+      <dt>Who decides</dt><dd class="who">The team. The screen points; it never contacts a customer on its own.</dd></dl>
+      <p class="demo">Try the demo<br>thetaylor.ai/cases/sales-intelligence →</p></article>
+    <article class="card case"><span class="letter">B</span><h3>Finding new customers, and growing existing ones</h3>
+      <dl><dt>The problem</dt><dd>Lead lists matched on industry and size, where most companies had no reason to buy. Meanwhile, the team next door at the best customer had the same need.</dd>
+      <dt>What we made</dt><dd>Two engines, one way of working: one researches companies against the ideal profile, the other maps teams inside existing customers. Every name keeps its reasons and sources.</dd>
+      <dt>Who decides</dt><dd class="who">The sales team checks every fit and writes the message in its own words.</dd></dl>
+      <p class="demo">Try the demo<br>thetaylor.ai/cases/gtm-expansion →</p></article>
+    <article class="card case"><span class="letter">C</span><h3>A made-to-order experience in a shop</h3>
+      <dl><dt>The problem</dt><dd>Personalising a purchase meant paper forms and samples on the counter. Choices were hard to picture, one wrong initial meant a product nobody else could buy, and the relationship ended at the till.</dd>
+      <dt>What we made</dt><dd>A live preview next to the real product, orders sent to the workshop with nothing to retype, and a personal web page that follows the customer home.</dd>
+      <dt>Who decides</dt><dd class="who">Staff read every order back with the customer before anything is made.</dd></dl>
+      <p class="demo">Try the demo<br>thetaylor.ai/cases/in-store-experience →</p></article>
+    <article class="card case"><span class="letter">D</span><h3>Found in search and in AI answers</h3>
+      <dl><dt>The problem</dt><dd>Customers kept asking the same questions by phone, by email, in Google and in AI assistants. The website answered none of them clearly, so someone else's answer came back.</dd>
+      <dt>What we made</dt><dd>An engine that reads what people ask, checks it against the site and its analytics, and drafts new guides and page fixes in the business's own voice, into the website it already uses.</dd>
+      <dt>Who decides</dt><dd class="who">Nothing is published until a person approves it.</dd></dl>
+      <p class="demo">Try the demo<br>thetaylor.ai/cases/seo-aeo-engine →</p></article>
+  </div>
+
+  <div class="card" style="border-style:solid">
+    <p class="lab" style="margin-bottom:4px">Behind the curtain</p>
+    <p>More of our work is under NDA and can be shown on a call. The demos above run on sample data with fictional names, so you can click through them on your own.</p>
+  </div>
+
+  <div class="foot"><span>The Taylor · AI solutions, tailor made</span><span>thetaylor.ai</span><span>03</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="sheet" aria-label="Page 4">
+  <div class="top"><span class="logo">The <em>Taylor</em></span><span class="lab">03 · How we work</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Tailored like a suit. <span class="it">Delivered like software.</span></h2>
+    <p class="lede">A conversation first, and a clear scope before any build. Not every project takes all four stops. Every stop ends with a decision, and stopping is a fine outcome.</p>
+  </div>
+
+  <div class="steps">
+    <span class="rail" aria-hidden="true"></span>
+    <div class="grid4">
+      <div><span class="n">01</span><p class="lab lab--muted">Measure</p><h3>Discovery</h3><p>How the business operates, where the friction sits and what a better result would mean.</p><p class="out">A clear view of where the friction sits and what is worth exploring next.</p></div>
+      <div><span class="n">02</span><p class="lab lab--muted">Pattern</p><h3>Strategy</h3><p>The process, current tools and information compared against the options.</p><p class="out">An honest map, with build, buy, fix or leave it for each idea.</p></div>
+      <div><span class="n">03</span><p class="lab lab--muted">Cut &amp; sew</p><h3>Build</h3><p>Purpose, scope, access, review points and testing agreed first. Price and timing too.</p><p class="out">A working solution, integrated, with documentation.</p></div>
+      <div><span class="n">04</span><p class="lab lab--muted">Fit &amp; alter</p><h3>Evolve</h3><p>Optional, agreed separately: maintenance, updates and improvements as you grow.</p><p class="out">Refinements as the business changes, if you want them.</p></div>
+    </div>
+  </div>
+  <p class="small" style="color:var(--ink-2)"><b>Before stop 01:</b> a free one-hour fitting. Discovery, strategy and builds are paid, scoped work, priced once the work is defined.</p>
+
+  <div class="stack" style="gap:10px">
+    <div class="headrow"><h2 style="font-size:19px">Every idea gets one of <span class="it">four answers.</span></h2><p class="lab lab--muted">Example board · a small joinery business</p></div>
+    <div class="board">
+      <div><p class="lab">Build</p><h3>A fitted workflow or assistant</h3><p class="ex"><b>QUOTE DRAFTING</b>Done by hand two evenings a week. Needs their price logic and voice.</p></div>
+      <div><p class="lab">Buy</p><h3>An existing tool, set up well</h3><p class="ex"><b>MEETING NOTES</b>Good tools exist. Configure, don't build.</p></div>
+      <div><p class="lab">Fix the process</p><h3>A change to how the work is done</h3><p class="ex"><b>WEBSITE CHATBOT</b>Few visitors ask. A clear FAQ does more.</p></div>
+      <div><p class="lab">Leave it</p><h3>Better left alone, for now</h3><p class="ex"><b>FORECASTING</b>Not enough clean history yet.</p></div>
+    </div>
+    <p class="small">An illustrative example. A custom build is never the default answer: the lightest useful answer wins.</p>
+  </div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="card stack"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Agreed in writing, before any build</p>
+      <h3>No surprises in the <span class="it">seams.</span></h3>
+      <ul class="dash"><li><b>Purpose and scope:</b> what it's for, what it covers and what it doesn't.</li><li><b>Tools and access:</b> which systems, permissions and data, checked first.</li><li><b>Review points:</b> who owns each decision, and where a person checks the work.</li><li><b>Testing and handover:</b> how it's tested, handed over and judged useful.</li></ul>
+    </div>
+    <div class="card stack"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">What we commit to</p>
+      <h3>People keep the <span class="it">judgement.</span></h3>
+      <ul class="dash"><li>AI prepares, sorts and drafts. Decisions that touch a customer or a commitment stay with a person, unless you choose otherwise.</li><li>Which data is used, where and by whom is agreed with you in writing before it goes live.</li><li>Each proposal sets out who owns and runs what: handed over to you, run by us, or used under licence.</li><li>We tell you when AI is not the answer.</li></ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>The Taylor · AI solutions, tailor made</span><span>thetaylor.ai</span><span>04</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="sheet" aria-label="Page 5">
+  <div class="top"><span class="logo">The <em>Taylor</em></span><span class="lab">04 · Where to start</span></div>
+
+  <div class="stack">
+    <h2 style="font-size:30px">Start with your <span class="it">Monday morning.</span></h2>
+    <p class="lede">You don't need a big AI programme. Most small businesses start with one job that takes too long, and get it done better. These three everyday jobs are a good place to look, and most real fits borrow from all three.</p>
+  </div>
+
+  <div class="grid3" style="margin-top:6px">
+    <div class="card look"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Win more business</p><h3>Sales follow-up &amp; quoting</h3>
+      <p>Reply to enquiries while they are still warm, with the right questions asked and every price still yours to set.</p>
+      <p class="sym"><b>Sounds familiar?</b>Quotes get written in the evening, and some enquiries never hear back.</p></div>
+    <div class="card look"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Run leaner, or smarter</p><h3>Admin &amp; operations</h3>
+      <p>Orders that match go straight through. Your team only sees the few that don't, with the reason shown.</p>
+      <p class="sym"><b>Sounds familiar?</b>The same details get typed into two or three systems every day.</p></div>
+    <div class="card look"><span class="snip" aria-hidden="true">✂</span>
+      <p class="lab">Think further ahead</p><h3>Management visibility</h3>
+      <p>One page before the monthly review, every figure tied to its source, so the meeting is spent deciding.</p>
+      <p class="sym"><b>Sounds familiar?</b>The numbers arrive late, from different places, and don't quite agree.</p></div>
+  </div>
+
+  <div class="stack" style="gap:10px">
+    <p class="lab">Practical questions · for business owners</p>
+    <div class="grid2 qa" style="row-gap:12px">
+      <div><h3>Do I need to know what to build?</h3><p>No. Bring the business problem. We help you decide whether to build, use an existing product, fix the process or leave it.</p></div>
+      <div><h3>What happens to our data?</h3><p>Before a build, we agree with you in writing which data is used, where it is processed and who can access it. Bring any legal or security requirements into the first conversation.</p></div>
+      <div><h3>Who owns the solution?</h3><p>It depends on the set-up, and the proposal says so in writing: handed over to you, run by us for you, or used under licence. That covers custom code, configuration, documentation, accounts and ongoing service.</p></div>
+      <div><h3>How long, and what does it cost?</h3><p>It depends on what needs to change and the tools involved. We only give a price or timing for defined work, before it starts.</p></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p class="lab">Next step</p>
+    <h2>Enter the <span class="it">fitting room.</span></h2>
+    <p>A free first hour. Walk us through your business, and leave knowing whether a closer look is worth it. No obligation to start a project.</p>
+    <a class="btn" href="https://thetaylor.ai/book-a-fitting">Book a free fitting</a>
+    <p class="contact">hello@thetaylor.ai &nbsp;·&nbsp; thetaylor.ai</p>
+  </div>
+
+  <div class="foot"><span>The Taylor · AI solutions, tailor made</span><span>thetaylor.ai</span><span>05</span></div>
+</section>
